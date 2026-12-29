@@ -10,8 +10,18 @@ foreach ($source in $sourceLock.sources) {
     $destination = Join-Path $downloadRoot $source.filename
     if (-not (Test-Path -LiteralPath $destination)) {
         $partial = "$destination.partial"
-        Write-Host "Downloading $($source.name) $($source.version)"
-        Invoke-WebRequest -UseBasicParsing -Uri $source.url -OutFile $partial
+        $urls = @($source.url)
+        if ($source.mirrors) { $urls += $source.mirrors }
+        foreach ($url in $urls) {
+            Write-Host "Downloading $($source.filename) from $url"
+            try {
+                Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $partial
+                break
+            } catch {
+                if ($url -eq $urls[-1]) { throw }
+                Write-Warning "Download failed for $($source.filename), trying a mirror: $($_.Exception.Message)"
+            }
+        }
         $actualHash = (Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash.ToLowerInvariant()
         if ($actualHash -ne $source.sha256) {
             throw "Downloaded SHA256 mismatch: $($source.filename)"

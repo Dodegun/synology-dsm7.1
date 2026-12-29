@@ -1,20 +1,20 @@
 {
   "8.2": {
-    "version": "8.2.35",
+    "version": "8.2.37",
     "build": "0002",
-    "source": "php-8.2.35.tar.xz",
+    "source": "php-8.2.37.tar.xz",
     "metadata_id": 11
   },
   "8.3": {
-    "version": "8.3.36",
+    "version": "8.3.38",
     "build": "0002",
-    "source": "php-8.3.36.tar.xz",
+    "source": "php-8.3.38.tar.xz",
     "metadata_id": 12
   },
   "8.4": {
-    "version": "8.4.27",
+    "version": "8.4.29",
     "build": "0002",
-    "source": "php-8.4.27.tar.xz",
+    "source": "php-8.4.29.tar.xz",
     "metadata_id": 13
   }
 }
